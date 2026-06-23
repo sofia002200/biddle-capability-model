@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────────────────────────────
+   Biddle Capability Model — visual system
+   Editorial / scholarly: warm paper, ink, oxblood.
+   No emoji, no gradient buttons, no Inter, no Space Grotesk.
+   Numbers everywhere set in tabular figures.
+   ─────────────────────────────────────────────── */
+
+:root {
+  --paper:        #EFEAE0;
+  --paper-raised: #F8F4EB;
+  --paper-edge:   #E5DECF;
+  --ink:          #161514;
+  --ink-soft:     #3A3835;
+  --ink-muted:    #807366;
+  --rule:         #C7BFAF;
+  --accent:       #6B2D2D;
+  --accent-soft:  #8E4A48;
+  --signal-green:  #5A6B47;
+  --signal-amber:  #A88200;
+  --signal-orange: #B5552B;
+  --signal-red:    #9B3625;
+}
+
+@layer base {
+  html {
+    color: var(--ink);
+    background: var(--paper);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  body {
+    font-family: var(--font-body, 'IBM Plex Sans'), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "tnum" 1, "lnum" 1, "ss01" 1;
+    background: var(--paper);
+    color: var(--ink);
+    /* Subtle grain — keeps the surface from looking clinical. */
+    background-image:
+      radial-gradient(rgba(22,21,20,0.018) 1px, transparent 1px),
+      radial-gradient(rgba(22,21,20,0.012) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 1px;
+  }
+
+  /* Numerals always tabular so columns align. */
+  input[type="number"],
+  input[inputmode="decimal"],
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  /* Remove the spinner controls on number inputs — researchers type. */
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type=number] { -moz-appearance: textfield; }
+}
+
+@layer components {
+  /* Section labels: small caps, wide tracking, ink-muted. */
+  .label-eyebrow {
+    font-family: var(--font-body, 'IBM Plex Sans'), ui-sans-serif, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.6875rem;     /* 11px */
+    line-height: 1;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  /* Variable symbols (R, B, τ_R, etc.) — italic display serif, larger. */
+  .symbol {
+    font-family: var(--font-display, 'Newsreader'), 'Iowan Old Style', Georgia, serif;
+    font-style: italic;
+    font-feature-settings: "ss01" 1;
+    color: var(--ink);
+  }
+
+  /* The minimal field. No box, no rounding — just a baseline rule. */
+  .field {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.45rem 0;
+    font-family: var(--font-mono, 'JetBrains Mono'), ui-monospace, monospace;
+    font-size: 0.875rem;
+    color: var(--ink);
+    width: 100%;
+    outline: none;
+    transition: border-color 120ms ease;
+  }
+  .field:hover { border-bottom-color: var(--ink-soft); }
+  .field:focus {
+    border-bottom-color: var(--accent);
+    border-bottom-width: 2px;
+    margin-bottom: -1px;       /* keep baseline aligned */
+  }
+  .field.is-invalid {
+    border-bottom-color: var(--signal-red);
+    border-bottom-width: 2px;
+    margin-bottom: -1px;
+  }
+  .field::placeholder {
+    color: var(--ink-muted);
+    opacity: 0.55;
+    font-family: var(--font-body, 'IBM Plex Sans'), sans-serif;
+    font-style: italic;
+  }
+
+  /* Primary action — solid ink, no gradient, no rounded corners beyond 1px. */
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-body, 'IBM Plex Sans'), sans-serif;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.75rem;
+    padding: 1rem 1.75rem;
+    border: 1px solid var(--ink);
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .btn-primary:disabled {
+    background: transparent;
+    color: var(--ink-muted);
+    border-color: var(--rule);
+    cursor: not-allowed;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    font-family: var(--font-body, 'IBM Plex Sans'), sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.75rem;
+    padding: 1rem 1.75rem;
+    cursor: pointer;
+    transition: border-color 120ms ease, color 120ms ease;
+  }
+  .btn-ghost:hover { border-color: var(--ink); color: var(--accent); }
+
+  /* Hairline rule typical of academic typography. */
+  .rule { border: 0; border-top: 1px solid var(--rule); }
+  .rule-thick { border: 0; border-top: 2px solid var(--ink); }
+
+  /* Subtle card surface — paper-raised over paper background. */
+  .surface {
+    background: var(--paper-raised);
+    border: 1px solid var(--paper-edge);
+  }
+
+  /* Scenario count chip with semantic left band. */
+  .chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.4rem 0.85rem 0.4rem 0.6rem;
+    border: 1px solid var(--rule);
+    background: var(--paper-raised);
+    font-family: var(--font-mono, 'JetBrains Mono'), monospace;
+    font-feature-settings: "tnum" 1;
+    font-size: 0.875rem;
+    position: relative;
+  }
+  .chip::before {
+    content: "";
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--chip-color, var(--signal-green));
+    align-self: center;
+  }
+  .chip[data-band="green"]  { --chip-color: var(--signal-green); }
+  .chip[data-band="amber"]  { --chip-color: var(--signal-amber); }
+  .chip[data-band="orange"] { --chip-color: var(--signal-orange); }
+  .chip[data-band="red"]    { --chip-color: var(--signal-red); }
+
+  /* The placeholder-constants warning — bordered, not filled. */
+  .warning {
+    border-top: 2px solid var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding: 0.95rem 1.1rem;
+    background: rgba(107, 45, 45, 0.04);
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  /* Custom checkbox — square, ink-bordered, no rounded corners. */
+  .check {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.05rem; height: 1.05rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    transition: background 120ms ease;
+  }
+  .check:checked { background: var(--ink); }
+  .check:checked::after {
+    content: "";
+    position: absolute;
+    inset: 2px 3px;
+    border-right: 2px solid var(--paper);
+    border-bottom: 2px solid var(--paper);
+    transform: rotate(45deg) translate(-1px, -2px);
+  }
+
+  /* Disclosure summary — academic-style triangle marker. */
+  .disclosure {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  .disclosure::-webkit-details-marker { display: none; }
+  .disclosure-marker {
+    display: inline-block;
+    width: 0; height: 0;
+    border-left: 5px solid var(--ink);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    margin-right: 0.55rem;
+    transition: transform 160ms ease;
+    vertical-align: middle;
+  }
+  details[open] > summary > .disclosure-marker {
+    transform: rotate(90deg);
+  }
+
+  /* Progress bar — segmented marks rather than a smooth fill. */
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: var(--paper-edge);
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--accent);
+    transition: width 220ms ease;
+  }
+
+  .err {
+    color: var(--signal-red);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    font-family: var(--font-body, 'IBM Plex Sans'), sans-serif;
+  }
+}

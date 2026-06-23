@@ -1,0 +1,20 @@
+# Reconstructed from `fly config show -a biddle-sim-backend` (deployed config).
+app = "biddle-sim-backend"
+primary_region = "fra"
+
+[build]
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 256
+
+# Secret expected at runtime (set with: fly secrets set FRONTEND_ORIGIN=... -a biddle-sim-backend)
+#   FRONTEND_ORIGIN = https://biddle-sim-frontend.vercel.app
